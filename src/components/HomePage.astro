@@ -1,0 +1,202 @@
+---
+import Base from '../layouts/Base.astro';
+import Header from './Header.astro';
+import Footer from './Footer.astro';
+import ProjectCard from './ProjectCard.astro';
+import type { Dict } from '../i18n/en';
+import { REPO_ORDER, type RepoStats } from '../lib/github';
+
+interface Props {
+  dict: Dict;
+  stats: Record<string, RepoStats>;
+}
+
+const { dict, stats } = Astro.props;
+const s = dict.sections;
+---
+
+<Base dict={dict}>
+  <a class="skip-link" href="#main">{dict.lang === 'pt' ? 'Pular para o conteúdo' : 'Skip to content'}</a>
+  <Header dict={dict} />
+
+  <main id="main">
+    <!-- Hero -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <span class="badge">
+            <span class="badge-dot" aria-hidden="true"></span>
+            {dict.hero.badge}
+          </span>
+
+          <h1>
+            {dict.hero.titleLead}
+            <span class="accent">{dict.hero.titleAccent}</span>
+          </h1>
+
+          <p class="hero-intro">{dict.hero.intro}</p>
+
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#tools">
+              {dict.hero.ctaPrimary}
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path d="M12 5v14m0 0-6-6m6 6 6-6" stroke-linecap="round" stroke-linejoin="round"></path>
+              </svg>
+            </a>
+            <a
+              class="btn btn-ghost"
+              href="https://github.com/bundo-technologies"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path
+                  d="M12 .5C5.65.5.5 5.65.5 12a11.5 11.5 0 0 0 7.86 10.92c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.7 5.39-5.26 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"
+                ></path>
+              </svg>
+              {dict.hero.ctaSecondary}
+            </a>
+          </div>
+
+          <div class="hero-stats">
+            {dict.stats.map((item) => (
+              <div class="hero-stat">
+                <strong>{item.value}</strong>
+                <span>{item.label}</span>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        <div class="hero-visual">
+          <div class="hero-orbit-spin" aria-hidden="true"></div>
+          <div class="hero-orbit" aria-hidden="true"></div>
+          <img
+            class="hero-mascot"
+            src="/logo.png"
+            alt={dict.hero.mascotAlt}
+            width="330"
+            height="330"
+            fetchpriority="high"
+          />
+          <span class="chip chip-top">
+            <span class="chip-dot" aria-hidden="true"></span>
+            <span>{dict.hero.statusLabel}: <strong>{dict.hero.statusValue}</strong></span>
+          </span>
+          <span class="chip chip-bottom">{dict.hero.platforms}</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tools -->
+    <section class="section" id="tools">
+      <div class="container">
+        <div class="section-head">
+          <span class="kicker">{s.tools.kicker}</span>
+          <h2>{s.tools.title}</h2>
+          <p>{s.tools.subtitle}</p>
+        </div>
+
+        <div class="projects-grid">
+          {REPO_ORDER.map((id, i) => (
+            <ProjectCard
+              id={id}
+              index={i}
+              dict={dict}
+              stats={stats[id]}
+              featured={id === 'bones-engine'}
+            />
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- Games -->
+    <section class="section" id="games">
+      <div class="container games-layout">
+        <div class="games-copy">
+          <span class="kicker">{s.games.kicker}</span>
+          <h2 style="margin-top:12px;font-size:clamp(2rem,4vw,2.85rem);line-height:1.1;letter-spacing:-0.03em;">
+            {s.games.title}
+          </h2>
+          <p style="margin-top:16px;">{s.games.body}</p>
+          <span class="games-note">
+            <span class="line" aria-hidden="true"></span>
+            {s.games.footnote}
+          </span>
+        </div>
+
+        <div class="games-grid" aria-label={s.games.kicker}>
+          {[1, 2, 3].map((slot) => (
+            <div class="game-slot">
+              <span class="game-slot-id">SLOT_{String(slot).padStart(2, '0')}</span>
+              <div class="game-slot-art">
+                <span class="game-orb" aria-hidden="true"></span>
+              </div>
+              <div class="game-slot-meta">
+                <strong>{s.games.cardLabel}</strong>
+                <span>{s.games.cardSub}</span>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- About -->
+    <section class="section" id="about">
+      <div class="container about-grid">
+        <div class="about-copy">
+          <span class="kicker">{s.about.kicker}</span>
+          <h2 style="margin-top:12px;margin-bottom:20px;font-size:clamp(2rem,4vw,2.85rem);line-height:1.1;letter-spacing:-0.03em;">
+            {s.about.title}
+          </h2>
+          {s.about.body.map((paragraph) => <p>{paragraph}</p>)}
+
+          <div class="about-facts">
+            <div>
+              <div class="fact-label">{s.about.locationLabel}</div>
+              <div class="fact-value">{s.about.location}</div>
+            </div>
+            <div>
+              <div class="fact-label">{s.about.openLabel}</div>
+              <div class="fact-value">{s.about.openValue}</div>
+            </div>
+            <div>
+              <div class="fact-label">{s.about.focusLabel}</div>
+              <div class="fact-value">{s.about.focus}</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="terminal" aria-hidden="true">
+          <div class="terminal-bar">
+            <div class="terminal-dots">
+              <span></span>
+              <span></span>
+              <span></span>
+            </div>
+            <span class="terminal-title">bundo@lab: ~</span>
+          </div>
+          <div class="terminal-body">
+            {dict.terminal.lines.map((line, i) => (
+              <div class="terminal-line">
+                {'out' in line ? (
+                  <span class="out">{line.out}</span>
+                ) : (
+                  <>
+                    <span class="prompt">{line.prompt}</span>{' '}
+                    <span class="cmd">{line.cmd}</span>
+                    {i === dict.terminal.lines.length - 1 && <span class="caret"></span>}
+                  </>
+                )}
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <Footer dict={dict} />
+</Base>

@@ -1,0 +1,9 @@
+---
+import HomePage from '../../components/HomePage.astro';
+import { pt } from '../../i18n/pt';
+import { getRepoStats } from '../../lib/github';
+
+const stats = await getRepoStats();
+---
+
+<HomePage dict={pt} stats={stats} />
