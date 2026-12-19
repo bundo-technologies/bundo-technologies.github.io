@@ -1,0 +1,96 @@
+# Bundo Technologies package registry index for bones-pkg.
+# Served at https://bundo-technologies.github.io/registry/index.toml
+#
+# Published versions are immutable: add a new version entry instead of editing
+# an existing one. Git sources must pin a full commit SHA in `rev`.
+
+[packages.bones_audio]
+description = "Deterministic audio interface for the Stardew Valley PS3 port"
+
+[packages.bones_audio.versions."0.1.0"]
+git = "https://github.com/bundo-technologies/bones_audio"
+rev = "3bd0593640cc7f804e5c219bc4bb4175bb197a7d"
+deps = ["nim@>=2.2.0"]
+bins = []
+
+[packages.bones_engine]
+description = "Cross-platform game engine for Windows, Linux and PlayStation 3"
+
+[packages.bones_engine.versions."0.1.0"]
+git = "https://github.com/bundo-technologies/bones-engine"
+rev = "edcdb32c1bb6cf7df285d341e8727ecb0f37c33f"
+deps = ["zig@^0.17.0"]
+bins = []
+
+[packages.bones_rhi]
+description = "Deterministic 2D render hardware interface"
+
+[packages.bones_rhi.versions."0.1.0"]
+git = "https://github.com/bundo-technologies/bones_rhi"
+rev = "44d99c40a253827708c6ab705f877759c6a29fc0"
+deps = ["nim@>=2.2.0"]
+bins = []
+
+[packages.nim]
+description = "Nim compiler toolchain"
+
+[packages.nim.versions."2.4.2"]
+deps = []
+bins = ["bin"]
+
+[packages.nim.versions."2.4.2".platforms."linux-x86_64"]
+url = "https://nim-lang.org/download/nim-2.4.2-linux_x64.tar.xz"
+sha256 = "0ee5b16e81852a956d4fddb4aa44b5958c645c992132fa43be45f489573ee325"
+strip = 1
+
+[packages.nim.versions."2.4.2".platforms."linux-aarch64"]
+url = "https://nim-lang.org/download/nim-2.4.2-linux_arm64.tar.xz"
+sha256 = "58e86d84e679d003ec04320b2411cd10aefd942132f9eaf6c583012b22be3595"
+strip = 1
+
+[packages.nim.versions."2.4.2".platforms."macos-x86_64"]
+url = "https://nim-lang.org/download/nim-2.4.2-macosx_x64.tar.xz"
+sha256 = "eb0486d36828027a84e36ad3747798adb1132fb42adec08cb759907c3e287d19"
+strip = 1
+
+[packages.nim.versions."2.4.2".platforms."macos-aarch64"]
+url = "https://nim-lang.org/download/nim-2.4.2-macosx_arm64.tar.xz"
+sha256 = "0ba92eb537755ca3bdabd5add1a3b14ab114b382debdcdf647f5152675ef62a9"
+strip = 1
+
+[packages.nim.versions."2.4.2".platforms."windows-x86_64"]
+url = "https://nim-lang.org/download/nim-2.4.2_x64.zip"
+sha256 = "eb5345c78c989859c6642463069c1a389f83f6dc790a2283ba5931867e94daed"
+strip = 1
+
+[packages.zig]
+description = "Zig compiler toolchain"
+
+[packages.zig.versions."0.17.1"]
+deps = []
+bins = ["."]
+
+[packages.zig.versions."0.17.1".platforms."linux-x86_64"]
+url = "https://ziglang.org/download/0.17.1/zig-x86_64-linux-0.17.1.tar.xz"
+sha256 = "3581863e3cbcfd0fce0efc682ce7e9e93da96668a977791d356a26d2a7e9b17a"
+strip = 1
+
+[packages.zig.versions."0.17.1".platforms."linux-aarch64"]
+url = "https://ziglang.org/download/0.17.1/zig-aarch64-linux-0.17.1.tar.xz"
+sha256 = "a1546d5646eb184437918d6635ca6b762a0e889eac09cef720ee7a1ed3fe7795"
+strip = 1
+
+[packages.zig.versions."0.17.1".platforms."macos-x86_64"]
+url = "https://ziglang.org/download/0.17.1/zig-x86_64-macos-0.17.1.tar.xz"
+sha256 = "9af07b20319fbd0c92ee46ad23e81d6a782b1aaea2cfb8dcbff35f1d2c7ddbb7"
+strip = 1
+
+[packages.zig.versions."0.17.1".platforms."macos-aarch64"]
+url = "https://ziglang.org/download/0.17.1/zig-aarch64-macos-0.17.1.tar.xz"
+sha256 = "75f1bc7a1e9852f17ec9a0c1895f767c4ec56d46bc8a834920eece1d0359dd8d"
+strip = 1
+
+[packages.zig.versions."0.17.1".platforms."windows-x86_64"]
+url = "https://ziglang.org/download/0.17.1/zig-x86_64-windows-0.17.1.zip"
+sha256 = "b03f477a1943673e02aca0f570e8030dffd536ce1f45cbc4d3326ec31159562e"
+strip = 1
